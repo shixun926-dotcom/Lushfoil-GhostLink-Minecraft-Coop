@@ -1,0 +1,14 @@
+# .NET build & publish outputs
+**/bin/
+**/obj/
+publish/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Release archives & local logs
+release/*.zip
+*.log
+.DS_Store
+Thumbs.db
