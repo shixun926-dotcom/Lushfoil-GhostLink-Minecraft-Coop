@@ -1,6 +1,6 @@
-# 📸 Lushfoil GhostLink v1.9.0「猫咪启动器版」发布说明
+# 📸 Lushfoil GhostLink v1.9.0「文和启动器版」发布说明
 
-> 相对已发布的 v1.1.5，这是一次大版本更新：全新浅色猫咪主题启动面板、9 格物品栏与相机系统重构、疾跑碎屑粒子、完整动作与视角系统、跨地图队友显示与一键传送。联机体验全面升级。
+> 相对已发布的 v1.1.5，这是一次大版本更新：全新浅色文和猫咪主题启动面板、9 格物品栏与相机系统重构、疾跑碎屑粒子、完整动作与视角系统、跨地图队友显示与一键传送。联机体验全面升级。
 
 [![Release](https://img.shields.io/badge/Release-v1.9.0-brightgreen.svg)](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/tag/v1.9.0)
 [![Game](https://img.shields.io/badge/Game-Lushfoil%20Photography%20Sim-blue.svg)](#)
@@ -62,7 +62,9 @@
 
 ### 1. 下载并覆盖安装
 
-前往 [Releases 页面](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases) 下载 **v1.9.0** 完整分发包 `Lushfoil-GhostLink-CatLauncher-v1.9.0-Full.zip`（内置 UE4SS 与独立单文件启动器，**无需安装 .NET**）。
+> [![⬇️ 下载 v1.9.0 完整分发包](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.9.0%20%E5%AE%8C%E6%95%B4%E5%88%86%E5%8F%91%E5%8C%85-brightgreen?style=for-the-badge)](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v1.9.0/Lushfoil-GhostLink-WenHe-v1.9.0-Full.zip)
+
+下载 **v1.9.0** 完整分发包 [`Lushfoil-GhostLink-WenHe-v1.9.0-Full.zip`](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v1.9.0/Lushfoil-GhostLink-WenHe-v1.9.0-Full.zip)（内置 UE4SS 与独立单文件启动器，**无需安装 .NET**）。也可在 [Releases 页面](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases) 查看全部版本。
 
 - 本包**不含游戏本体**，每位玩家需自行安装游戏，目录内应有 `LushfoilSim\Binaries\Win64\LushfoilSim-Win64-Shipping.exe`。
 - 退出游戏与旧启动器，将压缩包内全部文件和文件夹**直接复制到游戏根目录**（与 `LushfoilSim` 文件夹同级），提示重复时选择**替换目标中的文件**。不要再多套一层 `LushfoilSim`。
@@ -133,7 +135,7 @@ return {
 ```mermaid
 flowchart LR
     subgraph App["GhostLinkLushfoil.exe (.NET 独立单文件)"]
-        UI["猫咪主题启动面板<br/>联机大厅 + MC 皮肤 PNG 解析"]
+        UI["文和猫咪主题启动面板<br/>联机大厅 + MC 皮肤 PNG 解析"]
         HUD["透明穿透 9 格 MC 物品栏 HUD<br/>挥手 / 相机抓拍"]
         Core["GhostLink.Core (纯 UDP Mesh 房间协议)"]
         UI <--> Core
