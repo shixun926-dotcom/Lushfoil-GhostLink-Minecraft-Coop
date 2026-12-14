@@ -1,8 +1,8 @@
-# 📸 Lushfoil GhostLink v1.9.0「文和启动器版」发布说明
+# 📸 Lushfoil GhostLink v2.5.3「双手持图联机版」发布说明
 
-> 相对已发布的 v1.1.5，这是一次大版本更新：全新浅色文和猫咪主题启动面板、9 格物品栏与相机系统重构、疾跑碎屑粒子、完整动作与视角系统、跨地图队友显示与一键传送。联机体验全面升级。
+> 相对 v1.9.0，本次更新把地图做成可双手持握的游戏内物品：第 2 格实时地图支持第一人称阅读、背后与正面视角展示，联机双方可以互相看到拿起、抬高和收起地图的动作。地形按当前关卡碰撞面近似生成并逐次细化，队友位置与行走足迹直接叠加在纸面上。
 
-[![Release](https://img.shields.io/badge/Release-v1.9.0-brightgreen.svg)](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/tag/v1.9.0)
+[![Release](https://img.shields.io/badge/Release-v2.5.3-brightgreen.svg)](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/tag/v2.5.3)
 [![Game](https://img.shields.io/badge/Game-Lushfoil%20Photography%20Sim-blue.svg)](#)
 [![Engine](https://img.shields.io/badge/Unreal%20Engine-5.6%20%2B%20UE4SS-orange.svg)](#)
 [![Network](https://img.shields.io/badge/Network-LAN%20UDP%20%7C%20Radmin%20%7C%20ZeroTier-purple.svg)](#)
@@ -10,98 +10,105 @@
 
 ---
 
-## 🖥️ 全新启动面板
+## ⬇️ 下载
+
+> [![⬇️ 下载 v2.5.3 完整分发包](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v2.5.3%20%E5%AE%8C%E6%95%B4%E5%88%86%E5%8F%91%E5%8C%85-brightgreen?style=for-the-badge)](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v2.5.3/Lushfoil-GhostLink-WenHe-v2.5.3-Full.zip)
+
+- **完整分发包**：[`Lushfoil-GhostLink-WenHe-v2.5.3-Full.zip`](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v2.5.3/Lushfoil-GhostLink-WenHe-v2.5.3-Full.zip)（含启动器、UE4SS 与全部脚本，适合全新安装或从 v1.x 升级）
+- **仅升级补丁**：[`Lushfoil-GhostLink-WenHe-v2.5.3-Upgrade-from-2.5.2.zip`](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v2.5.3/Lushfoil-GhostLink-WenHe-v2.5.3-Upgrade-from-2.5.2.zip)（仅替换 `main.lua` 与 `Atlas.lua`，不改动 `Controls.lua`、皮肤与配置；**仅适用于 v2.5.2**）
+
+所有版本可在 [Releases 页面](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases) 查看。
+
+---
+
+## 🗺️ 本次更新核心
+
+| 项目 | v1.9.0 | v2.5.3 |
+| :--- | :--- | :--- |
+| **地图** | 无游戏内地图 | 第 2 格实时地图，基于关卡碰撞面近似生成，16→32→64→128 逐次细化并缓存 |
+| **持图动作** | 无 | 双手举起地图；第一人称低头抬高、抬头放低；F7 / F8 可见完整持图姿态 |
+| **联机持图** | 无 | 队友可见拿起、抬高、收起地图；持图时使用各自的自定义皮肤 |
+| **地图信息** | 无 | 白色箭头（自己与朝向）、青色方块队友（平面距离 + 边缘方向指示）、红旗起点、黄色行走轨迹 |
+| **地图操作** | 无 | `N` 切换附近 / 全图，`F9` 暂时收起 / 恢复；切回第 2 格默认显示附近 |
+| **视角** | F5 循环 + F6/F7/F8 直切 | 修复持图黑帧与原地跳跃；正面回看保持移动方向不变 |
+| **按键冲突** | 数字 `2` 为物品槽 | 原版「生成物品 2」改到 `I`，数字 `2` 专用于地图 |
+
+---
+
+## 🗺️ 地图系统详解
+
+**取用方式**：保持启动器运行并启用「显示物品栏与角色」，进入地图后走动或转动视角显示物品栏，按数字 `2` 或滚轮切到第 2 格。切到其他格子即可收起，后台仍持续记录足迹。
+
+**第一人称**：平视时纸面位于画面下方；向下看约 45° 时双手把地图抬起并保持纸面稳定；抬头时地图沿画面下方放低。可边看边走、蹲行或疾跑。
+
+**外部视角**：`F7` 背后跟随、`F8` 正面回看均可看到角色双手持图；低头时角色将地图抬高。外部视角显示双面图案，`F6` 切回第一人称继续阅读实时地图，保留此前的地图范围。
+
+**联机可见性**：`N` 切换附近 / 全图、`F9` 暂时收起或恢复，队友端会同步对应动作。联机双方需使用相同版本补丁才能互相看到持图。
+
+**地图上的信息**：
+
+- 白色箭头：自己与当前朝向
+- 青色方块：同地图好友，名字旁显示平面距离；超出小地图范围的好友在边缘指示方向
+- 红旗：本次地图开始显示时的位置
+- 黄色轨迹：最近走过的路线；传送不会画出虚假的长直线
+- 地图上方：游戏世界 `+X` 方向
+
+**地形生成与缓存**：地图利用当前关卡的碰撞表面近似生成，首次进入从粗略版本逐步细化。缓存文件位于 `%ProgramData%\GhostLinkLushfoil\terrain3_地图名.txt`。浅色空白代表缺少地形采样；水面、室内、多层道路和分区加载场景可能不完整，不能据此判断路线必然可通行。
+
+---
+
+## 🖥️ 启动面板
 
 ![GhostLink v1.9.0 猫咪启动器面板](https://raw.githubusercontent.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/main/docs/launcher-panel-v1.9.0.png)
 
-面板按三大功能区重新排布，所有状态集中在一屏内完成：
+面板沿用浅色文和猫咪主题，三大功能区集中在一屏内完成：
 
 | 区域 | 内容 |
 | :--- | :--- |
-| **顶部栏** | 猫咪头像与 `GhostLink · Lushfoil 摄影联机` 品牌标识；「打开相册」；「▶ 启动游戏」 |
-| **我的角色** | 昵称输入与「保存」；实时皮肤预览；4 款人物模型标签页（Steve / Alex / 摄影师 / 探险家）；「导入皮肤」「恢复默认」；皮肤自动加载提示；「显示物品栏与角色」开关 |
-| **联机大厅** | 本机 IP（多网卡并列展示）；房间名与「创建房间」；附近房间列表与「刷新」「加入房间」；房主 IP「输入地址」「粘贴」「搜索 IP」 |
-| **房间队友** | 队友列表；「跨地图显示队友」开关；「传送到队友」 |
+| **顶部栏** | 猫咪头像与品牌标识；「打开相册」；「▶ 启动游戏」 |
+| **我的角色** | 模型选择、皮肤预览、导入 `64×64` / `64×32` PNG、显示物品栏与角色开关 |
+| **联机大厅** | 房间名、创建 / 加入房间、附近房间列表、按 IP 搜索 |
+| **房间队友** | 队友列表、跨地图显示队友、传送到队友 |
 | **底部状态栏** | 联机状态与游戏运行状态实时提示 |
 
 ---
 
-## ✨ 本次更新亮点（相对 v1.1.5）
+## ✨ 已保留的能力
 
-| 项目 | v1.1.5 | v1.9.0 |
-| :--- | :--- | :--- |
-| **启动面板** | 深色传统联机控制台 | 全新浅色猫咪主题面板，分区清晰、状态一屏可见 |
-| **疾跑碎屑粒子** | 无 | 地面疾跑脚后扬起碎屑；站立 / 蹲下 / 腾空不产生；举起相机自动隐藏；联机双方同版可见自己与队友的碎屑 |
-| **物品栏** | 进入地图即显示 | 游戏加载与启动菜单期间自动隐藏，进入地图后首次走动或转动视角才显示；保留滚轮与数字键切换 |
-| **相机** | 左键拍照 | 右键单击进入取景（不必按住）、滚轮变焦、左键使用原版快门，Esc 或换物品收起；V 手动举起、B 横竖构图 |
-| **动作** | 蹲起、疾跑摆臂、持相机 | 新增非相机槽位左键挥手（按住连续挥动），第一人称显示右臂，F7 / F8 查看完整模型 |
-| **提示信息** | 蹲下 / 疾跑固定提示常驻 | 移除固定动作提示，保留滚轮、数字键、相机与视角提示 |
-| **队友显示** | 同地图显示 | 新增「跨地图显示队友」开关 |
-| **相册** | 无面板入口 | 面板内「打开相册」直接查看照片 |
-| **按键配置** | 硬编码 | 独立 `Controls.lua`，可自定义 Jump / Crouch / Sprint / Camera / Portrait |
-
----
-
-## ✨ 完整功能一览
-
-| 特性 | 说明 |
+| 功能 | 说明 |
 | :--- | :--- |
-| 🧱 **我的世界 3D 人物 + 自定义皮肤导入** | 内置 **Steve（经典宽臂）/ Alex（纤细窄臂）/ 摄影师 Steve / 探险家 Alex** 4 款 1:1 比例方块模型，完整 6 面头 + 帽子层；支持导入任意标准 Minecraft 皮肤 `.png`（`64×64` / `64×32`），自动持久化保存，实时同步皮肤哈希给全房间队友 |
-| 🎒 **9 格底部物品栏** | 经典像素风 9 格物品栏，透明穿透、不抢焦点；滚轮与数字键 `1`–`9` 切换；加载与菜单期间自动隐藏，进入地图首次移动才显示 |
-| 📷 **相机与拍照** | 第 1 格像素相机；右键单击取景、滚轮变焦、左键原版快门拍照，照片保存至 `图片\Lushfoil_GhostLink_Photos\`；Esc 退出取景；V / B 举起与横竖构图 |
-| 👋 **挥手与动作同步** | 非相机槽位左键挥手、按住连续挥动；队友端同步可见蹲起、疾跑摆臂与挥手动作；动作仅用于展示，不改动场景物体 |
-| 🏃 **MC 同款移动 + 疾跑碎屑** | `WASD` 移动、空格跳跃（落地可再跳）、`Left Shift` 蹲下、`Left Ctrl` 疾跑；地面疾跑扬起碎屑，站立 / 蹲下 / 腾空不产生，举相机时隐藏 |
-| 👀 **多视角与自身模型** | `F5` 循环、`F6` 第一人称、`F7` 背后跟随、`F8` 正面视角；第一人称隐藏自身模型但保留完整方块头地面阴影（`bCastHiddenShadow`） |
-| 📡 **纯局域网 UDP 联机** | 自研低延迟 GhostLink UDP 协议，绕开 Steam 与游戏原生联机；自动发现房间，支持 Radmin LAN / ZeroTier 直连 IP、粘贴 IP 搜索、跨地图队友显示与一键传送 |
-| 🖼️ **面板内相册** | 启动面板「打开相册」直接查看游戏内拍摄的照片 |
-| ⌨️ **可自定义按键** | `Controls.lua` 集中配置 Jump / Crouch / Sprint / Camera / Portrait，改完重启游戏生效 |
+| 🎒 9 格物品栏 | 经典像素风透明 HUD，滚轮与 `1`–`9` 切换；加载与菜单期间自动隐藏 |
+| 📷 相机与拍照 | 第 1 格相机；右键单击取景、滚轮变焦、左键原版快门，照片保存至 `图片\Lushfoil_GhostLink_Photos\` |
+| 🧱 MC 3D 人物与皮肤 | 4 款方块模型，支持导入标准 Minecraft 皮肤，皮肤哈希实时同步给队友 |
+| 👋 动作同步 | 第 3–9 格左键挥手、按住连续挥动；队友端同步蹲起、疾跑摆臂与挥手 |
+| 🏃 移动与碎屑 | `WASD`、空格跳跃、`Left Shift` 蹲下、`Left Ctrl` 疾跑；地面疾跑扬起碎屑 |
+| 📡 局域网 UDP 联机 | 自研低延迟协议，房间自动发现，支持 Radmin / ZeroTier 直连 IP、跨地图队友与一键传送 |
+| 🖼️ 面板内相册 | 启动面板「打开相册」查看游戏内拍摄的照片 |
+| ⌨️ 可自定义按键 | 独立 `Controls.lua`，集中配置 Jump / Crouch / Sprint / Camera / Portrait |
 
 ---
 
-## 🚀 快速上手
-
-### 1. 下载并覆盖安装
-
-> [![⬇️ 下载 v1.9.0 完整分发包](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.9.0%20%E5%AE%8C%E6%95%B4%E5%88%86%E5%8F%91%E5%8C%85-brightgreen?style=for-the-badge)](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v1.9.0/Lushfoil-GhostLink-WenHe-v1.9.0-Full.zip)
-
-下载 **v1.9.0** 完整分发包 [`Lushfoil-GhostLink-WenHe-v1.9.0-Full.zip`](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases/download/v1.9.0/Lushfoil-GhostLink-WenHe-v1.9.0-Full.zip)（内置 UE4SS 与独立单文件启动器，**无需安装 .NET**）。也可在 [Releases 页面](https://github.com/shixun926-dotcom/Lushfoil-GhostLink-Minecraft-Coop/releases) 查看全部版本。
-
-- 本包**不含游戏本体**，每位玩家需自行安装游戏，目录内应有 `LushfoilSim\Binaries\Win64\LushfoilSim-Win64-Shipping.exe`。
-- 退出游戏与旧启动器，将压缩包内全部文件和文件夹**直接复制到游戏根目录**（与 `LushfoilSim` 文件夹同级），提示重复时选择**替换目标中的文件**。不要再多套一层 `LushfoilSim`。
-- 若已安装 UE4SS 或其他模组，请先备份原启动器、`dwmapi.dll` 与 `ue4ss` 文件夹；可只合并 `Mods` 下的 `GhostLinkLushfoil` 与 `shared`，保留自己的 `mods.txt`，并确保 `GhostLinkLushfoil : 1` 已启用。更新时请保留自己修改过的 `Controls.lua`。
-
-### 2. 配置角色 & 创建/加入房间
-
-1. 双击游戏根目录的**猫咪图标** `GhostLinkLushfoil.exe` 打开启动面板，填写昵称并点「保存」。
-2. 在「我的角色」选择 4 款模型之一，或点「导入皮肤」导入 `64×64` / `64×32` 的 PNG 皮肤，实时预览并同步给队友。
-3. 房主填写房间名并点「创建房间」；队友在「附近的房间」点「加入房间」。找不到房间时粘贴房主 IP 点「搜索 IP」。
-
-### 3. 启动游戏结伴拍照
-
-1. 点右上角「启动游戏」，保持启动面板运行。
-2. 双方进入同一张摄影地图后，走动或转动视角即可显示物品栏与角色。
-3. 距离较远时，在「房间队友」点「传送到队友」一键汇合。
-
----
-
-## 🎮 游戏内操作一览
+## 🎮 完整按键表
 
 | 按键 | 功能 |
 | :---: | :--- |
 | `W` `A` `S` `D` | 移动 |
 | `空格` | 跳跃（落地后可再次跳跃） |
 | `Left Shift` | 蹲下（按住），松开站起 |
-| `Left Ctrl` | 疾跑（按住），松开恢复步行；两个键同时按优先蹲下 |
-| `1` – `9` / 滚轮 | 切换 9 格物品栏，九格循环 |
-| 相机槽位 `鼠标右键` | 单击进入 / 退出放大取景（不必按住） |
-| 相机槽位 `鼠标左键` | 使用原版快门拍照 |
+| `Left Ctrl` | 疾跑（按住），松开恢复步行 |
+| `I` | 原版「生成物品 2」，已从数字 `2` 移出 |
+| `1` / `2` – `9` / 滚轮 | 第 1 格相机；第 2 格地图；第 3–9 格挥手 |
+| 相机槽位 `鼠标右键` | 单击进入 / 退出放大取景 |
+| 相机槽位 `鼠标左键` | 原版快门拍照 |
 | 取景中 `Esc` | 退出取景（非取景时仍打开暂停菜单） |
 | `V` / `B` | 举起或收起相机 / 切换横竖构图 |
-| 非相机槽位 `鼠标左键` | 挥手，按住可连续挥动 |
-| `F5` / `F6` | 循环切换视角 / 返回第一人称 |
-| `F7` / `F8` | 背后跟随 / 正面看自己 |
+| 地图第一人称 `N` | 切换附近 / 全图 |
+| 地图第一人称 `F9` | 暂时收起 / 恢复地图 |
+| 非相机非地图槽位 `鼠标左键` | 挥手，按住可连续挥动 |
+| `F5` | 第一人称 → 背后跟随 → 正面回看 → 第一人称循环 |
+| `F6` / `F7` / `F8` | 直切第一人称 / 背后跟随 / 正面回看 |
 
-自定义按键请编辑 `LushfoilSim\Binaries\Win64\ue4ss\Mods\GhostLinkLushfoil\Scripts\Controls.lua`：
+自定义按键编辑 `LushfoilSim\Binaries\Win64\ue4ss\Mods\GhostLinkLushfoil\Scripts\Controls.lua` 并重启游戏：
 
 ```lua
 return {
@@ -113,20 +120,27 @@ return {
 }
 ```
 
-用英文输入法修改双引号内的 UE 键名，避免与其他功能键冲突，保存后重启游戏。
-
 ---
 
-## 📋 版本演进
+## 🚀 安装与升级
 
-| 版本 | 主要内容 |
+### 全新安装
+
+1. 退出游戏和旧启动器，将完整包解压到临时文件夹。
+2. 打开游戏安装根目录（应含 `LushfoilSim.exe` 与 `LushfoilSim` 文件夹）。
+3. 将 `GhostLinkLushfoil.exe` 与 `LushfoilSim` 文件夹一起复制到根目录，合并同名文件夹；**不要再多套一层 `LushfoilSim`**。
+4. 若已安装 UE4SS 或其他模组，先备份原启动器、`dwmapi.dll` 与 `ue4ss` 文件夹。已有兼容 UE4SS 时可只合并 `Mods` 下的 `GhostLinkLushfoil` 与 `shared`，保留原 `mods.txt`，并确保 `GhostLinkLushfoil : 1` 已启用。
+5. 双方连入同一局域网，运行 `GhostLinkLushfoil.exe`，填写昵称并保存；房主创建房间，队友加入房间或用 IP 搜索；点击右上角「启动游戏」并保持启动器运行。
+
+### 从旧版升级
+
+| 当前版本 | 操作 |
 | :--- | :--- |
-| **v1.9.0** | 猫咪启动器面板、疾跑碎屑粒子、物品栏显隐优化、固定提示精简 |
-| **v1.8** | 9 格物品栏与挥手动作 |
-| **v1.7** | 相机取景与动作补丁 |
-| **v1.6** | 跳跃 / 蹲下 / 疾跑动作补丁 |
-| **v1.5** | 视角切换与简体中文补丁 |
-| **v1.1.5** | 4 款 MC 人物、皮肤导入、UDP 联机、一键传送 |
+| **v2.5.2** | 下载仅升级补丁，替换 `main.lua` 与 `Atlas.lua`；保留自己的 `Controls.lua` 与皮肤 |
+| **v2.1 – v2.5.1** | 使用完整包：替换根目录 `GhostLinkLushfoil.exe`，将 `main.lua` 与 `Atlas.lua` 放入 `Scripts` 目录；保留 `Controls.lua` |
+| **v1.x** | 使用完整包，按「全新安装」覆盖；保留 `Controls.lua` 与个人文件 |
+
+联机双方需使用相同版本的游戏和补丁。不同游戏版本或其他模组组合未逐一验证。
 
 ---
 
@@ -135,7 +149,7 @@ return {
 ```mermaid
 flowchart LR
     subgraph App["GhostLinkLushfoil.exe (.NET 独立单文件)"]
-        UI["文和猫咪主题启动面板<br/>联机大厅 + MC 皮肤 PNG 解析"]
+        UI["浅色猫咪主题启动面板<br/>联机大厅 + MC 皮肤 PNG 解析"]
         HUD["透明穿透 9 格 MC 物品栏 HUD<br/>挥手 / 相机抓拍"]
         Core["GhostLink.Core (纯 UDP Mesh 房间协议)"]
         UI <--> Core
@@ -147,26 +161,57 @@ flowchart LR
 
     subgraph UE5["LushfoilSim-Win64-Shipping.exe (UE 5.6 + UE4SS)"]
         Lua["Mods/GhostLinkLushfoil/Scripts/main.lua"]
-        Local["本地玩家控制<br/>速度 / 蹲起视角 / 隐藏阴影自身模型 / 疾跑碎屑"]
-        Remote["远端 3D 方块队友<br/>K2_TeleportTo 无崩溃驱动 + 3D 名牌"]
+        Atlas["Scripts/Atlas.lua<br/>地形采样 / 缓存 / 地图模式"]
+        Local["本地玩家控制<br/>速度 / 多视角 / 自身模型 / 疾跑碎屑"]
+        Remote["远端 3D 方块队友<br/>K2_TeleportTo 驱动 + 3D 名牌 + 持图状态"]
         IPC <--> Lua
+        Lua <--> Atlas
         Lua --> Local
         Lua --> Remote
     end
 ```
 
-### 关键工程实践
+**关键工程实践**：
 
-- **规避 UE5.6 `FHitResult` Lua 结构体崩溃**：3D 部位移动与队友传送统一采用无 `FHitResult` 出参的 `AActor:K2_TeleportTo(FVector, FRotator)`，杜绝 UE4SS 空指针闪退。
-- **第一人称零遮挡 + 完整头影**：自身头部启用 `bCastHiddenShadow = true` 并对主相机隐藏，阳光下的地面影子保留完整方块头。
-- **零侵入式像素物品栏**：通过 `WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE` 叠加层绑定 `LushfoilSim*` 前台进程，拍照瞬间隐藏 HUD 保证成片纯净。
-- **疾跑碎屑池**：本地玩家与附近队友共用固定碎屑池，仅在落地疾跑时生成，举相机与离地自动抑制。
+- **地形渐进式采样**：以关卡 `Landscape` / `LandscapeStreamingProxy` 等 actor 边界确定地图跨度，逐格线_trace 碰撞面并分类（水面 / 植被 / 地形 / 道路 / 岩石 / 雪地），按 16→32→64→128 网格逐轮补齐，单帧限时避免卡顿，结果缓存为 `GL3` 格式文本。
+- **联机持图状态**：持图、抬头低头、附近 / 全图切换与暂时收起通过 IPC 状态位同步给房间内玩家；双手部件使用各自导入的皮肤贴图。
+- **规避 UE5.6 `FHitResult` Lua 结构体崩溃**：部位移动与队友传送统一采用无 `FHitResult` 出参的 `AActor:K2_TeleportTo(FVector, FRotator)`。
+- **第一人称零遮挡 + 完整头影**：自身头部启用 `bCastHiddenShadow = true` 并对主相机隐藏。
+- **零侵入式像素物品栏**：`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE` 叠加层绑定游戏前台进程，拍照瞬间隐藏 HUD。
+- **疾跑碎屑池**：本地玩家与附近队友共用固定碎屑池，仅在落地疾跑时生成。
+
+---
+
+## ⚠️ 已知限制
+
+- 地图为碰撞面近似结果，浅色空白代表缺少采样；水面、室内、多层道路与分区加载场景可能不完整，不能据此判断路线必然可通行。
+- 地图缓存按地图名保存；关卡名称变化或地形修改后可能需要重新采样。
+- 联机持图效果要求双方使用相同版本的补丁。
+- 启动器需保持运行；退出启动器会断开联机。
+
+---
+
+## 📋 版本演进
+
+| 版本 | 主要内容 |
+| :--- | :--- |
+| **v2.5.3** | 联机双手持图同步、原地跳跃修复后的地图显示 |
+| **v2.5.2** | 地图显示与原地跳跃修复 |
+| **v2.5.1** | 持图黑帧修复 |
+| **v2.5** | 多视角与第一人称地图 |
+| **v2.4** | 双手动态地图 |
+| **v2.3** | 行走持图与皮肤 |
+| **v2.2** | 手持地图 |
+| **v2.1** | 像素地图 |
+| **v2.0** | 过肩视角与联机动作修复 |
+| **v1.9.0** | 猫咪启动器面板、疾跑碎屑粒子、物品栏显隐优化 |
+| **v1.1.5** | 4 款 MC 人物、皮肤导入、UDP 联机、一键传送 |
 
 ---
 
 ## ⚠️ 卸载与恢复
 
-关闭启动器与游戏。若安装前已备份，请还原对应文件；若此前未安装 UE4SS 且无其他模组，可移除本包新增的 `GhostLinkLushfoil.exe`、Win64 下的 `dwmapi.dll` 及 `ue4ss` 文件夹。请保留游戏本体、照片与存档。UE4SS 许可文件位于 `LushfoilSim\Binaries\Win64\ue4ss\LICENSE`。
+关闭启动器与游戏。若安装前已备份，请还原对应文件；若此前未安装 UE4SS 且无其他模组，可移除 `GhostLinkLushfoil.exe`、Win64 下的 `dwmapi.dll` 及 `ue4ss` 文件夹。请保留游戏本体、照片、存档与 `%ProgramData%\GhostLinkLushfoil` 下的个人配置。UE4SS 许可文件位于 `LushfoilSim\Binaries\Win64\ue4ss\LICENSE`。
 
 ---
 
